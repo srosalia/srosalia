@@ -25,7 +25,7 @@ Clients do not want fragile, untested AI prototypes. I use AI coding tools insid
 - **[tenant-ai-workspace](https://github.com/srosalia/tenant-ai-workspace)** — Next.js 15 and Supabase Row-Level Security multi-tenant AI SaaS starter. Includes tenant memory, `402` credit limits, and signed Stripe webhooks that ignore duplicates.
 - **[ph-procurement-retrieval](https://github.com/srosalia/ph-procurement-retrieval)** — Hybrid BM25 and vector search for Philippine procurement PDFs. Returns page citations and runs offline test benchmarks.
 - **[ph-meeting-action-assistant](https://github.com/srosalia/ph-meeting-action-assistant)** — Next.js and local `faster-whisper` app. Pulls timestamped decisions and follow-up actions from recordings for human review.
-- **[TrailQuest PH](https://trailquest-ph.vercel.app/)** *(live app)* — Mobile-first Next.js 15 and Supabase RLS hiking app. Includes verified organizers, seat holds, and payment webhooks.
+- **[TrailQuest PH](https://trailquest-ph.vercel.app/)** *(live prototype)* — Helps hikers get to know Philippine mountains through short quests they can use without signal. Built with Next.js 15, Supabase Row-Level Security, and a service worker that resumes interrupted downloads on weak connections. Includes sample quests for four mountains, a guide to 43 peaks with dated access notes, and private reflections that stay in the hiker's browser. Local guides have not reviewed the quests yet.
 
 ### Contact
 Available for **freelance AI engineering contracts** and **Senior AI Engineer** roles.
