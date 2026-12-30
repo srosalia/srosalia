@@ -22,6 +22,16 @@ I added checkpoints so indexing could resume after interruption. In a local test
 
 [Compare the rankings](https://github.com/srosalia/ph-procurement-retrieval/blob/b3f7c3fc3e2545bc965ccd0d269ca79e0b8d2aa4/dev_comparison_report.md#L21-L45) · [Check the restart results](https://github.com/srosalia/ph-procurement-retrieval/blob/b3f7c3fc3e2545bc965ccd0d269ca79e0b8d2aa4/docs/tracing.md#L118-L133)
 
+### [Keeping chat history and credit charges in sync](https://github.com/srosalia/tenant-ai-workspace)
+
+I check workspace membership on each authenticated request and save chat messages, extracted facts and credit deductions in one PostgreSQL transaction.
+
+In CI, signed test sessions showed that users could read saved facts only from workspaces they belonged to.
+
+When I forced a ledger write to fail, no new messages or facts were saved and the credit balance stayed unchanged. When two requests competed for the last 10 credits, only one succeeded.
+
+[Inspect the isolation tests](https://github.com/srosalia/tenant-ai-workspace/blob/af245033ce32731efb7001e1a09f94ded808cd48/tests/integration/isolation.mjs#L83-L109) · [Check rollback and concurrency](https://github.com/srosalia/tenant-ai-workspace/blob/af245033ce32731efb7001e1a09f94ded808cd48/tests/integration/isolation.mjs#L130-L157) · [View passing CI](https://github.com/srosalia/tenant-ai-workspace/actions/runs/52716206780/job/163150362896)
+
 ### [Keeping meeting reviews tied to the right evidence](https://github.com/srosalia/ph-meeting-action-assistant)
 
 Reprocessing a recording could erase a reviewer's decision or leave an action pointing to the wrong transcript. I changed the app to save the transcript, actions and reviews together.
@@ -34,7 +44,6 @@ In synthetic tests, reordering actions preserved both reviews. Adding “Wait fo
 
 - **[MCP Ops Agent](https://github.com/srosalia/mcp-ops-agent)** requires human approval for sandbox writes and rejects expired or reused approvals.
 - **[RAG Eval Workbench](https://github.com/srosalia/rag-eval-workbench)** compares four retrieval strategies in an offline benchmark of 22 questions, seven of them unanswerable.
-- **[Tenant AI Workspace](https://github.com/srosalia/tenant-ai-workspace)** tracks tenant memory and credits. Local tests verify that duplicate billing events trigger one upgrade.
 - **[Evidence Research](https://github.com/srosalia/evidence-research)** is a portable Agent Skill for checking claims, finding contradictory evidence and distinguishing independent review from a self-check.
 
 ## Product development
