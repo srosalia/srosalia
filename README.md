@@ -2,32 +2,51 @@
 
 **Senior AI Systems Engineer & Full-Stack Developer** · Founder at [Sinag Labs](https://sinaglabs.dev)
 
-I have 10+ years of software engineering experience and a background in marketing. I build AI systems and full-stack web apps for real business workflows.
+I build AI tools that let people check the source before they act. I have 10+ years of software engineering experience.
 
-### What I Build
-- **AI Agents & Custom MCP Servers:** I build agents that pause before write actions. Each app includes Pydantic v2 JSON outputs, prompt-injection checks, audit logs, and Docker files.
-- **Hybrid RAG & Data Pipelines:** I turn messy HTML, XML, and PDF files into clean JSON APIs. I combine BM25 and `pgvector` search with reranking, clickable citations, and refusal checks.
-- **Multi-Tenant Web Apps:** I build SaaS apps with Python (FastAPI), TypeScript (Next.js), PostgreSQL, and Supabase. Each app uses Row-Level Security, tenant memory, and Stripe billing webhooks.
+## Engineering decisions and outcomes
 
-### How I Build With AI
-Clients do not want fragile, untested AI prototypes. I use AI coding tools inside a strict engineering process so projects ship faster without skipping safety checks:
-1. **Set rules and safety first:** Define schemas, database Row-Level Security, approval tokens, and outage fallbacks before writing code.
-2. **Work in small commits:** Build the backend, frontend, and tests in small, clean commits that are easy to review.
-3. **Run automated tests and benchmarks:** Test edge cases with unit, security, and offline eval suites (token replay, cross-tenant leaks, and unanswerable RAG traps).
-4. **Test like a skeptical client:** Run live browser and code checks as a new user. Fix UI and edge-case bugs before delivery, then add a test for each fix.
+### [Searching Philippine procurement documents](https://github.com/srosalia/ph-procurement-retrieval)
 
-### Core Stack
-`Python` · `FastAPI` · `Pydantic v2` · `MCP SDK` · `PostgreSQL / pgvector` · `TypeScript` · `Next.js` · `Supabase (RLS)` · `Stripe Webhooks` · `Docker` · `Anthropic / OpenAI APIs` · `Pytest / Vitest / Playwright`
+I compared three search methods across four procurement PDFs. For each of 10 answerable development questions, I checked whether the top three pages contained enough evidence to answer it.
 
-### Selected Work
-- **[mcp-ops-agent](https://github.com/srosalia/mcp-ops-agent)** — Custom MCP server and human-in-the-loop operations agent. Cleans live feeds (`gov.ph`, Shopping, Finance, Tech) into JSON, enforces role-based approval tokens, and runs in Docker.
-- **[rag-eval-workbench](https://github.com/srosalia/rag-eval-workbench)** — FastAPI and `pgvector` hybrid RAG service (BM25 + vector + RRF + rerank). Adds clickable citations, blocks unsupported answers, and includes a 22-question benchmark.
-- **[evidence-research](https://github.com/srosalia/evidence-research)** — Portable Agent Skill that checks claims against sources, looks for contradictory evidence, and cites each finding. Supports independent review and includes worked examples for remote jobs and hiking fees.
-- **[tenant-ai-workspace](https://github.com/srosalia/tenant-ai-workspace)** — Next.js 15 and Supabase Row-Level Security multi-tenant AI SaaS starter. Includes tenant memory, `402` credit limits, and signed Stripe webhooks that ignore duplicates.
-- **[ph-procurement-retrieval](https://github.com/srosalia/ph-procurement-retrieval)** — Hybrid BM25 and vector search for Philippine procurement PDFs. Returns page citations and runs offline test benchmarks.
-- **[ph-meeting-action-assistant](https://github.com/srosalia/ph-meeting-action-assistant)** — Next.js and local `faster-whisper` app. Pulls timestamped decisions and follow-up actions from recordings for human review.
-- **[TrailQuest PH](https://trailquest-ph.vercel.app/)** *(live prototype)* — Helps hikers get to know Philippine mountains through short quests they can use without signal. Built with Next.js 15, Supabase Row-Level Security, and a service worker that resumes interrupted downloads on weak connections. Includes sample quests for four mountains, a guide to 43 peaks with dated access notes, and private reflections that stay in the hiker's browser. Local guides have not reviewed the quests yet.
+| Search method | Successful searches |
+| --- | ---: |
+| Keyword (BM25) | 9/10 |
+| Vector | 8/10 |
+| Hybrid (BM25 + vector) | 9/10 |
 
-### Contact
-Available for **freelance AI engineering contracts** and **Senior AI Engineer** roles.
-- Website: [sinaglabs.dev](https://sinaglabs.dev) · Email: [steph@sinaglabs.dev](mailto:steph@sinaglabs.dev)
+Hybrid tied with BM25 overall. For one budget question, it moved the supporting page from second to first.
+
+I added checkpoints so indexing could resume after interruption. In a local test, the worker reused 32 saved chunks and encoded the remaining 40.
+
+[Compare the rankings](https://github.com/srosalia/ph-procurement-retrieval/blob/b3f7c3fc3e2545bc965ccd0d269ca79e0b8d2aa4/dev_comparison_report.md#L21-L45) · [Check the restart results](https://github.com/srosalia/ph-procurement-retrieval/blob/b3f7c3fc3e2545bc965ccd0d269ca79e0b8d2aa4/docs/tracing.md#L118-L133)
+
+### [Keeping meeting reviews tied to the right evidence](https://github.com/srosalia/ph-meeting-action-assistant)
+
+Reprocessing a recording could erase a reviewer's decision or leave an action pointing to the wrong transcript. I changed the app to save the transcript, actions and reviews together.
+
+In synthetic tests, reordering actions preserved both reviews. Adding “Wait for approval” after “Send the report” reopened only that action for review and kept the original evidence.
+
+[Read the fix](https://github.com/srosalia/ph-meeting-action-assistant/pull/3) · [Inspect the regression tests](https://github.com/srosalia/ph-meeting-action-assistant/blob/07ec9584602e21371f988f469cca501c1c288c2a/tests/test_reprocessing.py#L102-L134)
+
+## Other AI projects
+
+- **[MCP Ops Agent](https://github.com/srosalia/mcp-ops-agent)** requires human approval for sandbox writes and rejects expired or reused approvals.
+- **[RAG Eval Workbench](https://github.com/srosalia/rag-eval-workbench)** compares four retrieval strategies in an offline benchmark of 22 questions, seven of them unanswerable.
+- **[Tenant AI Workspace](https://github.com/srosalia/tenant-ai-workspace)** tracks tenant memory and credits. Local tests verify that duplicate billing events trigger one upgrade.
+- **[Evidence Research](https://github.com/srosalia/evidence-research)** is a portable Agent Skill for checking claims, finding contradictory evidence and distinguishing independent review from a self-check.
+
+## Product development
+
+[TrailQuest PH](https://trailquest-ph.vercel.app/) is a live prototype with offline hiking quests for Philippine mountains. Local guides have yet to review the quests.
+
+## Core stack
+
+`Python` · `FastAPI` · `TypeScript` · `Next.js` · `PostgreSQL` · `pgvector` · `MCP` · `Supabase` · `Docker`
+
+## Let's work together
+
+I'm open to **Senior AI Engineer** roles and freelance AI engineering contracts.
+
+[Sinag Labs](https://sinaglabs.dev) · [steph@sinaglabs.dev](mailto:steph@sinaglabs.dev)
