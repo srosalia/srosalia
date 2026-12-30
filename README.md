@@ -42,7 +42,7 @@ In synthetic tests, reordering actions preserved both reviews. Adding “Wait fo
 
 ## Other AI projects
 
-- **[MCP Ops Agent](https://github.com/srosalia/mcp-ops-agent)** requires human approval for sandbox writes and rejects expired or reused approvals.
+- **[MCP Ops Agent](https://github.com/srosalia/mcp-ops-agent)** queues sandbox writes for approval using simulated roles. It rejects expired or reused approval tokens.
 - **[RAG Eval Workbench](https://github.com/srosalia/rag-eval-workbench)** compares four retrieval strategies in an offline benchmark of 22 questions, seven of them unanswerable.
 - **[Evidence Research](https://github.com/srosalia/evidence-research)** is a portable Agent Skill for checking claims, finding contradictory evidence and distinguishing independent review from a self-check.
 
