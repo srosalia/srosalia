@@ -16,7 +16,7 @@ I compared three search methods across four procurement PDFs. For each of 10 ans
 | Vector | 8/10 |
 | Hybrid (BM25 + vector) | 9/10 |
 
-Hybrid tied with BM25 overall. For one budget question, it moved the supporting page from second to first.
+BM25 and hybrid search found enough evidence for the same nine questions. For one budget question, hybrid moved the supporting page from second to first.
 
 I added checkpoints so indexing could resume after interruption. In a local test, the worker reused 32 saved chunks and encoded the remaining 40.
 
