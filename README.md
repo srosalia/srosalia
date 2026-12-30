@@ -22,6 +22,7 @@ Clients do not want fragile, untested AI prototypes. I use AI coding tools insid
 ### Selected Work
 - **[mcp-ops-agent](https://github.com/srosalia/mcp-ops-agent)** — Custom MCP server and human-in-the-loop operations agent. Cleans live feeds (`gov.ph`, Shopping, Finance, Tech) into JSON, enforces role-based approval tokens, and runs in Docker.
 - **[rag-eval-workbench](https://github.com/srosalia/rag-eval-workbench)** — FastAPI and `pgvector` hybrid RAG service (BM25 + vector + RRF + rerank). Adds clickable citations, blocks unsupported answers, and includes a 22-question benchmark.
+- **[evidence-research](https://github.com/srosalia/evidence-research)** — Portable Agent Skill that checks claims against sources, looks for contradictory evidence, and cites each finding. Supports independent review and includes worked examples for remote jobs and hiking fees.
 - **[tenant-ai-workspace](https://github.com/srosalia/tenant-ai-workspace)** — Next.js 15 and Supabase Row-Level Security multi-tenant AI SaaS starter. Includes tenant memory, `402` credit limits, and signed Stripe webhooks that ignore duplicates.
 - **[ph-procurement-retrieval](https://github.com/srosalia/ph-procurement-retrieval)** — Hybrid BM25 and vector search for Philippine procurement PDFs. Returns page citations and runs offline test benchmarks.
 - **[ph-meeting-action-assistant](https://github.com/srosalia/ph-meeting-action-assistant)** — Next.js and local `faster-whisper` app. Pulls timestamped decisions and follow-up actions from recordings for human review.
